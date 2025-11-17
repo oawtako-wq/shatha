@@ -1,63 +1,63 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>فوائد الرياضة</title>
-<style>
-body {
-    font-family: Verdana;
-    background-color: white;
-    direction: rtl;
-    text-align: center;
-}
-
-#main-title {
-    color: red;
-    background-color: pink;
-    padding: 10px;
-}
-
-.sub-title {
-    color: rgb(1, 1, 66);
-    background-color: lightblue;
-    padding: 5px;
-    margin-top: 15px;
-}
-</style>
+<title>نموذج داخل جدول</title>
 </head>
 <body>
 
-<h1 id="main-title">فوائد الرياضة</h1>
+<form>
+  <table style="width: 100%; border-collapse: collapse;">
 
-<h2 class="sub-title">تقوية الجسم</h2>
-<p>الرياضة تجعل الجسم أكثر نشاطاً.</p>
+    <!-- الاسم -->
+    <tr>
+      <td style="width: 25%;">الاسم:</td>
+      <td style="width: 75%;"><input type="text"></td>
+    </tr>
 
-<h2 class="sub-title">تحسين المزاج</h2>
-<p>الرياضة تقلل من التوتر والقلق.</p>
+    <!-- كلمة المرور -->
+    <tr>
+      <td>كلمة المرور:</td>
+      <td><input type="password"></td>
+    </tr>
 
-<h2 class="sub-title">تنشيط القلب</h2>
-<p>التمارين المنتظمة تحافظ على صحة القلب.</p>
+    <!-- الجنس -->
+    <tr>
+      <td>الجنس:</td>
+      <td>
+        <label><input type="radio" name="gender" value="male"> ذكر</label>
+        &nbsp;&nbsp;
+        <label><input type="radio" name="gender" value="female"> أنثى</label>
+      </td>
+    </tr>
 
-<h2 class="sub-title">زيادة الطاقة</h2>
-<p>الرياضة ترفع مستوى النشاط اليومي.</p>
+    <!-- الهوايات -->
+    <tr>
+      <td>الهوايات:</td>
+      <td>
+        <label><input type="checkbox" value="sport"> الرياضة</label><br>
+        <label><input type="checkbox" value="reading"> القراءة</label><br>
+        <label><input type="checkbox" value="gaming"> الألعاب</label>
+      </td>
+    </tr>
 
-<h2 class="sub-title">تنظيم النوم</h2>
-<p>الرياضة تساعد على نوم مريح.</p>
+    <!-- الملاحظات -->
+    <tr>
+      <td>الملاحظات:</td>
+      <td><textarea rows="4" cols="30"></textarea></td>
+    </tr>
 
-<h2 class="sub-title">الحفاظ على الوزن</h2>
-<p>الرياضة تقي من السمنة الزائدة.</p>
+    <!-- الأزرار -->
+    <tr>
+      <td></td>
+      <td>
+        <button type="submit">إرسال</button>
+        <button type="reset">حذف</button>
+      </td>
+    </tr>
 
-<h2 class="sub-title">المرونة</h2>
-<p>التمارين تزيد من ليونة المفاصل.</p>
-
-<h2 class="sub-title">الثقة بالنفس</h2>
-<p>تحقق الأهداف الرياضية تعزز الثقة.</p>
-
-<h2 class="sub-title">التعاون</h2>
-<p>الرياضة الجماعية تعلم روح الفريق.</p>
-
-<h2 class="sub-title">الصحة العامة</h2>
-<p>الرياضة المنتظمة تحافظ على صحة الجسد والعقل.</p>
+  </table>
+</form>
 
 </body>
 </html>
