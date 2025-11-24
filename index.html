@@ -2,62 +2,132 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>نموذج داخل جدول</title>
+<title>قائمة المهام اليومية</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .todo-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        width: 400px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        color: #1e3d59;
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        width: 75%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+    }
+
+    button {
+        padding: 10px 15px;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #1e90ff;
+        color: white;
+        margin-left: 5px;
+    }
+
+    button:hover {
+        background: #187bcd;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    li {
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    li.completed {
+        text-decoration: line-through;
+        background: #d1ffd6;
+    }
+
+    li button {
+        background: #ff4d4d;
+        margin-left: 0;
+        padding: 5px 10px;
+    }
+
+    li button:hover {
+        background: #e04343;
+    }
+
+</style>
 </head>
 <body>
 
-<form>
-  <table style="width: 100%; border-collapse: collapse;">
+<div class="todo-container">
+    <h2>قائمة المهام اليومية</h2>
+    <div>
+        <input type="text" id="taskInput" placeholder="اكتب المهمة هنا...">
+        <button onclick="addTask()">إضافة</button>
+    </div>
+    <ul id="taskList"></ul>
+</div>
 
-    <!-- الاسم -->
-    <tr>
-      <td style="width: 25%;">الاسم:</td>
-      <td style="width: 75%;"><input type="text"></td>
-    </tr>
+<script>
+    function addTask() {
+        const input = document.getElementById("taskInput");
+        const value = input.value.trim();
+        if (value === "") {
+            alert("يرجى كتابة المهمة");
+            return;
+        }
 
-    <!-- كلمة المرور -->
-    <tr>
-      <td>كلمة المرور:</td>
-      <td><input type="password"></td>
-    </tr>
+        const ul = document.getElementById("taskList");
+        const li = document.createElement("li");
 
-    <!-- الجنس -->
-    <tr>
-      <td>الجنس:</td>
-      <td>
-        <label><input type="radio" name="gender" value="male"> ذكر</label>
-        &nbsp;&nbsp;
-        <label><input type="radio" name="gender" value="female"> أنثى</label>
-      </td>
-    </tr>
+        li.textContent = value;
 
-    <!-- الهوايات -->
-    <tr>
-      <td>الهوايات:</td>
-      <td>
-        <label><input type="checkbox" value="sport"> الرياضة</label><br>
-        <label><input type="checkbox" value="reading"> القراءة</label><br>
-        <label><input type="checkbox" value="gaming"> الألعاب</label>
-      </td>
-    </tr>
+        // عند النقر على المهمة، يتم تعليمها كمكتملة
+        li.addEventListener("click", function() {
+            li.classList.toggle("completed");
+        });
 
-    <!-- الملاحظات -->
-    <tr>
-      <td>الملاحظات:</td>
-      <td><textarea rows="4" cols="30"></textarea></td>
-    </tr>
+        // زر الحذف
+        const btn = document.createElement("button");
+        btn.textContent = "حذف";
+        btn.addEventListener("click", function(e) {
+            e.stopPropagation(); // منع تنفيذ حدث النقر على li
+            ul.removeChild(li);
+        });
 
-    <!-- الأزرار -->
-    <tr>
-      <td></td>
-      <td>
-        <button type="submit">إرسال</button>
-        <button type="reset">حذف</button>
-      </td>
-    </tr>
+        li.appendChild(btn);
+        ul.appendChild(li);
 
-  </table>
-</form>
+        input.value = "";
+    }
+</script>
 
 </body>
 </html>
